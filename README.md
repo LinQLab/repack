@@ -1,50 +1,50 @@
-# electron-packaging-debrand
+# repack
 
-Electron 桌面应用打包与去品牌的通用技能（Skill）。固化自建 Electron 项目（主线）和逆向换壳第三方应用（换壳线）的实战经验，适用于 electron-builder 和 NSIS+asar 两条路径。
+Electron Desktop Application Packaging and Debranding Universal Skill. Fixed the real-world experience of building Electron projects (mainline) and reverse-shell third-party applications (debranding line). Suitable for electron-builder and NSIS+asar two pathways.
 
-## 适用场景
+## Use Cases
 
-- 使用 `electron-builder` 打包自建 Electron 桌面应用
-- 使用 `asar` + NSIS 对现成应用进行去品牌改包
-- 处理 rcedit、asar 字符串替换、i18n 文案、登录界面四层去品牌
-- 出包前验证与跨平台打包说明
+- Use `electron-builder` to pack your own Electron desktop application
+- Use `asar` + NSIS to debrand third-party applications
+- Handle rcedit, asar string replacement, i18n text, and login screen debranding across four layers
+- Pre-release verification and cross-platform packaging instructions
 
-## 技能目录
+## Skill Directory
 
-| 章节 | 内容 |
-|------|------|
-| 一、先判断走哪条线 | 主线（自建） vs 逆向换壳线，避免找错路径 |
-| 二、红线 | rcedit 使用、asar 替换规则、数据隔离与认证 |
-| 三、主线打包流程 | electron-builder 构建 + NSIS 打包，含镜像加速 |
-| 四、逆向换壳打包流程 | asar 解包 → 替换 → 重打包 |
-| 五、登录界面去品牌四层 | 图片 Logo、i18n 文案、provider displayName、协议 scheme |
-| 六、出包验证清单 | tsc、测试、实渲染、安装/卸载/升级三阶段 |
-| 七、批量删目录 | Windows safe-delete-shim 绕过方式 |
-| 八、常见坑与对策 | SSL、insteadOf 代理重写、safe-delete-shim 等 |
-| 九、跨平台打包说明 | Windows/macOS/Linux 构建环境限制 |
+| Section | Content |
+|---|---|
+| I. Determine which line to take first | Mainline (self-built) vs debranding line, avoid taking the wrong path |
+| II. Redlines | rcedit usage, asar replacement rules, data isolation and authentication |
+| III. Mainline Packaging Flow | electron-builder build + NSIS packaging, with mirror acceleration |
+| IV. Debranding Packaging Flow | asar unpack → replace → repack |
+| V. Login Screen Debranding Four Layers | Logo image, i18n text, provider displayName, protocol scheme |
+| VI. Release Verification Checklist | tsc, tests, real rendering, install/uninstall/upgrade three phases |
+| VII. Batch Delete Directories | Windows safe-delete-shim bypass method |
+| VIII. Common Pitfalls and Countermeasures | SSL, insteadOf proxy rewrite, safe-delete-shim, etc. |
+| IX. Cross-Platform Packaging Notes | Windows/macOS/Linux build environment constraints |
 
-## 快速开始
+## Quick Start
 
 ```bash
-# 1. 进入你的 Electron 项目目录
+# 1. Enter your Electron project directory
 cd /path/to/your/project
 
-# 2. 修改版本（可选）
+# 2. Modify version (optional)
 node -e "const f=require('fs');const p=JSON.parse(f.readFileSync('package.json'));p.version='0.x.y';f.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
 
-# 3. 构建前端
+# 3. Build the frontend
 npm run build
 
-# 4. 打包 Windows NSIS（建议指定新输出目录，避免 safe-delete-shim 拦截）
+# 4. Pack Windows NSIS (recommended to specify a new output directory to avoid safe-delete-shim interception)
 ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npx electron-builder --win nsis --config.directories.output=release-new
 ```
 
-更多详细内容请参阅 [`SKILL.md`](./SKILL.md)。
+More detailed content please refer to [`SKILL.md`](./SKILL.md).
 
-## 贡献
+## Contribute
 
-欢迎提 Issue 或 Pull Request 补充更多打包/去品牌经验。
+Welcome to submit Issues or Pull Requests to supplement more packing/debranding experience.
 
-## 许可证
+## License
 
 MIT
